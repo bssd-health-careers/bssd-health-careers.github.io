@@ -4,271 +4,282 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BSSD Health Sciences Career Explorer</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #1d4ed8;
-      --primary-light: #eff6ff;
-      --accent: #059669;
-      --accent-light: #ecfdf5;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --sub: #475569;
+      --line: #e2e8f0;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
       --amber: #d97706;
-      --amber-light: #fffbeb;
+      --amber-soft: #fffbeb;
       --purple: #7c3aed;
-      --purple-light: #f5f3ff;
+      --purple-soft: #f5f3ff;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 250, 250, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 24px;
+    }
+    .topbar-inner {
+      max-width: 1040px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-badge {
+      background: var(--ink); color: #fff; font-size: 0.72rem;
+      padding: 3px 8px; border-radius: 6px; font-weight: 800;
+    }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    .btn-lang {
+      background: #fff; border: 1px solid var(--line); color: var(--ink);
+      padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 0.84rem;
+      cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-lang:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--blue); color: #fff; border: none; text-decoration: none;
+      padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 0.84rem;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 6px 16px rgba(37,99,235,0.25); }
 
-    /* Sticky Navbar */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--primary);
-    }
-    .lang-btn {
-      background: var(--text);
-      color: #fff;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-    .lang-btn:hover { transform: translateY(-1px); background: var(--primary); }
-
-    /* Container & Sections */
-    .container { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
-    .hero { text-align: center; max-width: 720px; margin: 0 auto 48px; }
-    .pill {
-      display: inline-block;
-      background: var(--primary-light);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
+    .hero { text-align: center; max-width: 740px; margin: 0 auto 56px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe;
+      font-size: 0.78rem; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+      margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 850;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 16px;
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem); font-weight: 900;
+      letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 18px;
     }
-    .hero p { font-size: 1.1rem; color: var(--muted); }
+    .hero p { font-size: 1.12rem; color: var(--sub); max-width: 620px; margin: 0 auto 28px; }
+    .stats-bar {
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 24px;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 14px 28px; box-shadow: 0 4px 20px rgba(15,23,42,0.03);
+    }
+    .stat-item { text-align: left; }
+    .stat-val { font-weight: 800; font-size: 1.1rem; color: var(--ink); }
+    .stat-lbl { font-size: 0.78rem; color: var(--sub); font-weight: 500; }
 
-    /* Section Headers */
-    .section-header { margin-bottom: 24px; }
-    .section-tag {
-      font-size: 0.75rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .sec-head { margin-bottom: 22px; }
+    .sec-kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 4px; }
+    .sec-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; }
 
-    /* Program Cards Grid (Bedrock Level Style) */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-bottom: 48px;
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .p-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px; transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1); position: relative;
     }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
-      border-color: #cbd5e1;
-    }
-    .card.active-pilot { border: 2px solid var(--primary); }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-    }
-    .badge-blue { background: var(--primary-light); color: var(--primary); }
-    .badge-green { background: var(--accent-light); color: var(--accent); }
-    .badge-amber { background: var(--amber-light); color: var(--amber); }
-    .badge-purple { background: var(--purple-light); color: var(--purple); }
-    .card h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 8px; }
-    .card-meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-    .pay-tag {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--accent);
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-    }
+    .p-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px -10px rgba(15,23,42,0.09); border-color: #cbd5e1; }
+    .p-card.featured { border: 2px solid var(--blue); }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .t-blue { background: var(--blue-soft); color: var(--blue); }
+    .t-gray { background: #f1f5f9; color: #64748b; }
+    .p-card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .p-card p { font-size: 0.88rem; color: var(--sub); margin-bottom: 16px; }
+    .p-metric { font-weight: 800; font-size: 0.92rem; color: var(--teal); border-top: 1px solid #f1f5f9; padding-top: 12px; }
 
-    /* Fee Waiver Callout */
-    .callout {
-      background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 16px;
-      padding: 24px 28px;
-      margin-bottom: 56px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .matcher {
+      background: #fff; border: 1px solid var(--line); border-radius: 20px;
+      padding: 28px; margin-bottom: 48px; box-shadow: 0 6px 24px -6px rgba(15,23,42,0.04);
     }
-    .callout h3 { font-size: 1.15rem; font-weight: 800; color: var(--primary); }
-    .callout p { font-size: 0.96rem; color: var(--text); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 20px; }
+    .chip {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 16px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      transition: all 0.2s ease; color: var(--ink);
+    }
+    .chip:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .chip.selected { background: var(--blue); color: #fff; border-color: var(--blue); transform: scale(1.02); }
+    .match-result {
+      background: var(--teal-soft); border: 1px solid #99f6e4; border-radius: 14px;
+      padding: 18px 20px; transition: all 0.25s ease;
+    }
+    .match-result h4 { font-size: 1rem; font-weight: 800; color: #0f766e; margin-bottom: 4px; }
+    .match-result p { font-size: 0.9rem; color: #115e59; }
 
-    /* Roadmap Timeline */
-    .roadmap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 56px;
+    .waiver {
+      background: var(--amber-soft); border: 1px solid #fde68a; border-radius: 18px;
+      padding: 22px 26px; margin-bottom: 48px; display: flex; gap: 16px; align-items: flex-start;
     }
-    .step-num {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
+    .waiver-badge { background: #fef3c7; color: #b45309; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 8px; white-space: nowrap; }
+    .waiver h3 { font-size: 1.05rem; font-weight: 800; color: #92400e; margin-bottom: 4px; }
+    .waiver p { font-size: 0.9rem; color: #78350f; }
 
-    /* Interactive Accordion Drawers (Bedrock Curriculum Style) */
-    .drawer-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 48px; }
-    .drawer {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: border-color 0.2s ease;
-    }
-    .drawer:hover { border-color: #94a3b8; }
-    .drawer-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 18px 22px;
-      text-align: left;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .drawer-icon {
-      font-size: 1.2rem;
-      color: var(--primary);
-      transition: transform 0.2s ease;
-    }
-    .drawer.open .drawer-icon { transform: rotate(45deg); }
-    .drawer-content {
-      display: none;
-      padding: 0 22px 18px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      border-top: 1px solid #f1f5f9;
-      padding-top: 12px;
-    }
-    .drawer.open .drawer-content { display: block; }
+    .module { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0 32px; }
+    .step-box { background: #fafafa; border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .step-tag { font-size: 0.72rem; font-weight: 800; color: var(--purple); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .step-box h4 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .step-box p { font-size: 0.87rem; color: var(--sub); }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      border-top: 1px solid var(--border);
-      padding-top: 28px;
+    .acc { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s ease; }
+    .acc:hover { border-color: #94a3b8; }
+    .acc-btn {
+      width: 100%; background: #fff; border: none; padding: 16px 20px; text-align: left;
+      font-family: inherit; font-size: 0.95rem; font-weight: 700; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
     }
+    .acc-body { display: none; padding: 14px 20px 18px; font-size: 0.9rem; color: var(--sub); border-top: 1px solid #f1f5f9; background: #fcfcfd; }
+    .acc.open .acc-body { display: block; }
+    .acc.open .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.2s ease; font-size: 0.78rem; color: var(--sub); }
+    footer { text-align: center; color: var(--sub); font-size: 0.84rem; margin-top: 48px; }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="nav-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>BSSD Health Sciences</span>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo"><span class="logo-badge">BSSD</span> <span data-en="CIC Health Explorer" data-es="Explorador Salud CIC">CIC Health Explorer</span></div>
+      <div class="nav-actions">
+        <button class="btn-lang" id="langBtn" onclick="toggleLang()">Español</button>
+        <a href="#pilot" class="btn-primary" data-en="Pharmacy Pilot" data-es="Piloto Farmacia">Pharmacy Pilot</a>
       </div>
-      <button class="lang-btn" id="langToggle" onclick="toggleLang()">Español</button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- HERO -->
+  <main class="wrap">
     <section class="hero">
-      <div class="pill" data-en="Blue Springs School District • CIC" data-es="Distrito Escolar de Blue Springs • CIC">Blue Springs School District • CIC</div>
-      <h1 data-en="Graduate High School Career-Ready & Debt-Free." data-es="Gradúate de la Preparatoria Listo para tu Carrera y Sin Deudas.">Graduate High School Career-Ready & Debt-Free.</h1>
-      <p data-en="Explore dual-credit healthcare pathways at the BSSD Career Innovation Center. Earn national certifications, train in clinical labs, and qualify for high-paying jobs right after graduation." data-es="Explora las carreras de ciencias de la salud con crédito dual en el Centro de Innovación Profesional (CIC) de BSSD. Obtén certificaciones nacionales y califica para empleos bien remunerados al graduarte.">Explore dual-credit healthcare pathways at the BSSD Career Innovation Center. Earn national certifications, train in clinical labs, and qualify for high-paying jobs right after graduation.</p>
+      <div class="eyebrow" data-en="Blue Springs School District • Career Innovation Center" data-es="Distrito Escolar de Blue Springs • Centro de Innovación Profesional">Blue Springs School District • Career Innovation Center</div>
+      <h1 data-en="Graduate High School Career-Ready & Debt-Free" data-es="Gradúate de la Preparatoria Listo para tu Carrera y Sin Deudas">Graduate High School Career-Ready & Debt-Free</h1>
+      <p data-en="Earn dual college credit, national clinical certifications, and qualify for $18–$22+/hr healthcare roles right after graduation." data-es="Obtén crédito universitario dual, certificaciones clínicas nacionales y califica para empleos de $18–$22+/hora al graduarte.">Earn dual college credit, national clinical certifications, and qualify for $18–$22+/hr healthcare roles right after graduation.</p>
+      <div class="stats-bar">
+        <div class="stat-item"><div class="stat-val">$18–$22+/hr</div><div class="stat-lbl" data-en="Starting Pay After Grad" data-es="Salario Inicial">Starting Pay After Grad</div></div>
+        <div class="stat-item"><div class="stat-val">PTCB (CPhT)</div><div class="stat-lbl" data-en="National Credential" data-es="Credencial Nacional">National Credential</div></div>
+        <div class="stat-item"><div class="stat-val">$0 Tuition</div><div class="stat-lbl" data-en="District-Covered Dual Credit" data-es="Crédito Dual Cubierto">District-Covered Dual Credit</div></div>
+      </div>
     </section>
 
-    <!-- COMPARE PROGRAMS -->
-    <section>
-      <div class="section-header">
-        <div class="section-tag" data-en="Compare & Choose Hub" data-es="Compara y Elige">Compare & Choose Hub</div>
-        <h2 data-en="CIC Health Sciences Pathways" data-es="Programas de Ciencias de la Salud del CIC">CIC Health Sciences Pathways</h2>
+    <section class="matcher">
+      <div class="sec-kicker" data-en="Interactive Matcher" data-es="Buscador Interactivo">Interactive Matcher</div>
+      <h2 class="sec-title" data-en="What's Your Goal After High School?" data-es="¿Cuál es tu Meta Después de la Preparatoria?">What's Your Goal After High School?</h2>
+      <div class="chips">
+        <button class="chip selected" onclick="selectGoal(0, this)" data-en="💰 Immediate Paycheck ($18–$22+/hr)" data-es="💰 Empleo Inmediato ($18–$22+/hr)">💰 Immediate Paycheck ($18–$22+/hr)</button>
+        <button class="chip" onclick="selectGoal(1, this)" data-en="🎓 Pre-PharmD / Pre-Med" data-es="🎓 Pre-PharmD / Pre-Medicina">🎓 Pre-PharmD / Pre-Med</button>
+        <button class="chip" onclick="selectGoal(2, this)" data-en="🧠 Mental Health & Clinical Care" data-es="🧠 Salud Mental y Atención Clínica">🧠 Mental Health & Clinical Care</button>
+        <button class="chip" onclick="selectGoal(3, this)" data-en="🔬 Lab Compounding & Robotics" data-es="🔬 Laboratorio y Robótica">🔬 Lab Compounding & Robotics</button>
+      </div>
+      <div class="match-result">
+        <h4 id="resTitle">Immediate High-Wage Hospital or Retail Career (~$37,000–$45,000+/yr)</h4>
+        <p id="resDesc">Passing the PTCB exam in high school lets you work immediately as a Certified Pharmacy Technician (CPhT) at major KC-area hospitals or retail pharmacies—often with employer tuition reimbursement for college.</p>
+      </div>
+    </section>
+
+    <div class="sec-head">
+      <div class="sec-kicker" data-en="Program Comparison" data-es="Comparación de Programas">Program Comparison</div>
+      <h2 class="sec-title" data-en="CIC Health Sciences Pathways" data-es="Programas de Ciencias de la Salud del CIC">CIC Health Sciences Pathways</h2>
+    </div>
+    <div class="grid-4">
+      <div class="p-card featured">
+        <span class="tag t-blue" data-en="Featured Pilot" data-es="Piloto Destacado">Featured Pilot</span>
+        <h3 data-en="Pharmacy Practice" data-es="Práctica de Farmacia">Pharmacy Practice</h3>
+        <p data-en="Dual-credit pharmacology, sterile compounding labs, and national PTCB (CPhT) exam prep." data-es="Farmacología con crédito dual, laboratorio estéril y preparación para el examen PTCB.">Dual-credit pharmacology, sterile compounding labs, and national PTCB (CPhT) exam prep.</p>
+        <div class="p-metric" data-en="$18–$22+/hr • PTCB Cert" data-es="$18–$22+/hr • Cert. PTCB">$18–$22+/hr • PTCB Cert</div>
+      </div>
+      <div class="p-card">
+        <span class="tag t-gray" data-en="Expanding Next" data-es="Próximamente">Expanding Next</span>
+        <h3 data-en="Surgical Technology" data-es="Tecnología Quirúrgica">Surgical Technology</h3>
+        <p data-en="Sterile operating room technique, surgical instrumentation, and clinical prep." data-es="Técnica estéril de quirófano, instrumentación quirúrgica y preparación clínica.">Sterile operating room technique, surgical instrumentation, and clinical prep.</p>
+        <div class="p-metric" data-en="CST Credential Track" data-es="Vía Credencial CST">CST Credential Track</div>
+      </div>
+      <div class="p-card">
+        <span class="tag t-gray" data-en="Expanding Next" data-es="Próximamente">Expanding Next</span>
+        <h3 data-en="CNA / Biomedical" data-es="CNA / Biomédica">CNA / Biomedical</h3>
+        <p data-en="Direct patient care fundamentals, clinical rotations, and state CNA certification." data-es="Atención directa al paciente, rotaciones clínicas y certificación estatal CNA.">Direct patient care fundamentals, clinical rotations, and state CNA certification.</p>
+        <div class="p-metric" data-en="State CNA License" data-es="Licencia Estatal CNA">State CNA License</div>
+      </div>
+      <div class="p-card">
+        <span class="tag t-gray" data-en="Expanding Next" data-es="Próximamente">Expanding Next</span>
+        <h3 data-en="EMT / Fire Science" data-es="EMT / Ciencias del Fuego">EMT / Fire Science</h3>
+        <p data-en="Emergency medical response, trauma care, and national NREMT exam preparation." data-es="Respuesta médica de emergencia, trauma y preparación nacional NREMT.">Emergency medical response, trauma care, and national NREMT exam preparation.</p>
+        <div class="p-metric" data-en="NREMT Certification" data-es="Certificación NREMT">NREMT Certification</div>
+      </div>
+    </div>
+    <div class="waiver">
+      <span class="waiver-badge" data-en="FEE WAIVERS" data-es="EXENCIÓN DE TARIFAS">FEE WAIVERS</span>
+      <div>
+        <h3 data-en="Zero-Cost Tuition & Exam Fee Assistance" data-es="Matrícula Sin Costo y Ayuda para Exámenes">Zero-Cost Tuition & Exam Fee Assistance</h3>
+        <p data-en="BSSD covers dual-credit tuition at the CIC, and PTCB certification exam fee waivers are available for qualifying students (including Free/Reduced Lunch eligibility). Ask your counselor or CIC instructor for details." data-es="BSSD cubre la matrícula de crédito dual en el CIC, y hay exenciones de tarifas del examen PTCB para estudiantes elegibles (incluyendo Almuerzo Gratis/Reducido).">BSSD covers dual-credit tuition at the CIC, and PTCB certification exam fee waivers are available for qualifying students (including Free/Reduced Lunch eligibility). Ask your counselor or CIC instructor for details.</p>
+      </div>
+    </div>
+
+    <section class="module" id="pilot">
+      <span class="tag t-blue" data-en="Pilot Program Deep Dive" data-es="Guía del Programa Piloto">Pilot Program Deep Dive</span>
+      <h2 class="sec-title" data-en="CIC Dual-Credit Pharmacy Practice" data-es="Práctica de Farmacia con Crédito Dual del CIC">CIC Dual-Credit Pharmacy Practice</h2>
+      <p style="color:var(--sub); font-size:0.95rem;" data-en="Your 9th & 10th Grade Roadmap to Enroll" data-es="Tu Plan de Preparación en 9.º y 10.º Grado">Your 9th & 10th Grade Roadmap to Enroll</p>
+
+      <div class="steps">
+        <div class="step-box">
+          <div class="step-tag" data-en="Step 1 • 9th & 10th Grade" data-es="Paso 1 • 9.º y 10.º Grado">Step 1 • 9th & 10th Grade</div>
+          <h4 data-en="Build Your Foundation" data-es="Construye tu Base">Build Your Foundation</h4>
+          <p data-en="Focus on strong attendance and passing grades in Biology, Algebra I/II, and Intro to Health Sciences." data-es="Mantén buena asistencia y calificaciones en Biología, Álgebra I/II e Introducción a Ciencias de la Salud.">Focus on strong attendance and passing grades in Biology, Algebra I/II, and Intro to Health Sciences.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-tag" data-en="Step 2 • Sophomore Spring" data-es="Paso 2 • Primavera de 10.º">Step 2 • Sophomore Spring</div>
+          <h4 data-en="Enroll via Your Counselor" data-es="Inscríbete con tu Consejero">Enroll via Your Counselor</h4>
+          <p data-en="Request CIC Dual-Credit Pharmacy Practice during spring course registration for your junior or senior schedule." data-es="Solicita Práctica de Farmacia del CIC durante la inscripción de primavera para tu horario de 11.º o 12.º grado.">Request CIC Dual-Credit Pharmacy Practice during spring course registration for your junior or senior schedule.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-tag" data-en="Step 3 • Junior / Senior Year" data-es="Paso 3 • 11.º y 12.º Grado">Step 3 • Junior / Senior Year</div>
+          <h4 data-en="Certify & Graduate Ready" data-es="Certifícate y Gradúate Listo">Certify & Graduate Ready</h4>
+          <p data-en="Complete clinical compounding labs, pass the national PTCB exam, and graduate ready for $18–$22+/hr roles." data-es="Completa laboratorios clínicos, aprueba el examen nacional PTCB y gradúate listo para ganar $18–$22+/hora.">Complete clinical compounding labs, pass the national PTCB exam, and graduate ready for $18–$22+/hr roles.</p>
+        </div>
       </div>
 
-      <div class="grid-4">
-        <div class="card active-pilot">
-          <span class="badge badge-blue" data-en="Featured Pilot • Juniors & Seniors" data-es="Programa Piloto • 11.º y 12.º Grado">Featured Pilot • Juniors & Seniors</span>
-          <h3 data-en="Pharmacy Practice" data-es="Práctica de Farmacia">Pharmacy Practice</h3>
-          <p class="card-meta" data-en="Prepares you for the national PTCB (CPhT) exam, sterile/non-sterile compounding, and dual college credit." data-es="Te prepara para el examen nacional PTCB (CPhT), preparación de medicamentos y crédito universitario dual.">Prepares you for the national PTCB (CPhT) exam, sterile/non-sterile compounding, and dual college credit.</p>
-          <div class="pay-tag" data-en="$18–$22+/hr Post-Grad • Fee Waivers" data-es="$18–$22+/hora al Graduarte • Exención de Tarifas">$18–$22+/hr Post-Grad • Fee Waivers</div>
-        </div>
+      <h3 class="sec-title" style="font-size:1.15rem; margin-bottom:14px;" data-en="More Than a Retail Counter: Guest Speaker Specialties" data-es="Más que un Mostrador: Especialidades de Invitados">More Than a Retail Counter: Guest Speaker Specialties</h3>
 
-        <div class="card">
-          <span class="badge badge-purple" data-en="Coming Soon • Juniors & Seniors" data-es="Próximamente • 11.º y 12.º Grado">Coming Soon • Juniors & Seniors</span>
-          <h3 data-en="Surgical Technology" data-es="Tecnología Quirúrgica">Surgical Technology</h3>
-          <p class="card-meta" data-en="Operating room sterile techniques, surgical instrumentation, and hospital clinical rotations." data-es="Técnicas estériles de quirófano, instrumental quirúrgico y rotaciones clínicas en hospitales.">Operating room sterile techniques, surgical instrumentation, and hospital clinical rotations.</p>
-          <div class="pay-tag" data-en="CST Pathway • Details After Open House" data-es="Ruta CST • Detalles Después de Open House">CST Pathway • Details After Open House</div>
-        </div>
+      <div class="acc" onclick="this.classList.toggle('open')">
+        <button class="acc-btn" type="button"><span data-en="Certified Pharmacy Technicians (CPhT)" data-es="Técnicos de Farmacia Certificados (CPhT)">Certified Pharmacy Technicians (CPhT)</span><span class="chev">▼</span></button>
+        <div class="acc-body" data-en="Frontline healthcare professionals in hospitals and community pharmacies managing prescriptions, IV sterile compounding, and patient care right out of high school." data-es="Profesionales de primera línea en hospitales y farmacias comunitarias que gestionan recetas, preparación estéril intravenosa y atención al paciente.">Frontline healthcare professionals in hospitals and community pharmacies managing prescriptions, IV sterile compounding, and patient care right out of high school.</div>
+      </div>
 
-        <div class="card">
+      <div class="acc" onclick="this.classList.toggle('open')">
+        <button class="acc-btn" type="button"><span data-en="Clinical & Organ-System Specialists" data-es="Especialistas Clínicos y por Sistema Orgánico">Clinical & Organ-System Specialists</span><span class="chev">▼</span></button>
+        <div class="acc-body" data-en="Hospital pharmacists specializing in cardiology, oncology, pediatrics, and infectious diseases who round directly with physicians." data-es="Farmacéuticos hospitalarios especializados en cardiología, oncología, pediatría y enfermedades infecciosas que trabajan junto a los médicos.">Hospital pharmacists specializing in cardiology, oncology, pediatrics, and infectious diseases who round directly with physicians.</div>
+      </div>
+
+      <div class="acc" onclick="this.classList.toggle('open')">
+        <button class="acc-btn" type="button"><span data-en="Psychiatric & Neurologic Pharmacists" data-es="Farmacéuticos Psiquiátricos y Neurológicos">Psychiatric & Neurologic Pharmacists</span><span class="chev">▼</span></button>
+        <div class="acc-body" data-en="Mental health medication experts managing complex psychiatric and neurological therapies in hospitals and specialty clinics." data-es="Expertos en medicamentos de salud mental que gestionan terapias psiquiátricas y neurológicas complejas.">Mental health medication experts managing complex psychiatric and neurological therapies in hospitals and specialty clinics.</div>
+      </div>
+
+      <div class="acc" onclick="this.classList.toggle('open')">
+        <button class="acc-btn" type="button"><span data-en="Compounding & Automation Specialists" data-es="Especialistas en Formulación Magistral y Automatización">Compounding & Automation Specialists</span><span class="chev">▼</span></button>
+        <div class="acc-body" data-en="Custom-formulating personalized medications from scratch and operating robotic hospital dispensing and pharmacy tech infrastructure." data-es="Formulación personalizada de medicamentos desde cero y operación de sistemas robóticos de dispensación hospitalaria.">Custom-formulating personalized medications from scratch and operating robotic hospital dispensing and pharmacy tech infrastructure.</div>
+      </div>
+
+      <div class="acc" onclick="this.classList.toggle('open')">
+        <button class="acc-btn" type="button"><span data-en="Board of Pharmacy Policy, Academic & Independent Owners" data-es="Política Farmacéutica, Academia y Dueños Independientes">Board of Pharmacy Policy, Academic & Independent Owners</span><span class="chev">▼</span></button>
+        <div class="acc-body" data-en="Policy advocates expanding pharmacist prescribing authority, university professors in pharmacy law & calculations, independent owners, and PharmD students." data-es="Defensores de políticas farmacéuticas, profesores universitarios de derecho y cálculos farmacéuticos, dueños independientes y estudiantes de PharmD.">Policy advocates expanding pharmacist prescribing authority, university professors in pharmacy law & calculations, independent owners, and PharmD students.</div>
+      </div>
+    </section>
+
+    <footer data-en="Student-Built Resource • Blue Springs School District Career Innovation Center (CIC)" data-es="Recurso Creado por Estudiantes • Centro de Innovación Profesional de BSSD">Student-Built Resource • Blue Springs School District Career Innovation Center (CIC)</footer>
+  </main>
+</body>
+</html>
